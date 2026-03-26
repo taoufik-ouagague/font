@@ -1,39 +1,28 @@
-import Notifications from 'vue-awesome-notifications'
+import { toast } from 'vue3-toastify'
 
-export const notificationsPlugin = Notifications
-
-// Helper functions for common notifications
 export const notify = {
   success: (title, message = '') => {
-    return {
-      title,
-      message,
-      type: 'success',
-      duration: 3000
-    }
+    toast.success(`${title}${message ? ': ' + message : ''}`, {
+      autoClose: 3000,
+      position: 'top-right'
+    })
   },
   error: (title, message = '') => {
-    return {
-      title,
-      message,
-      type: 'error',
-      duration: 5000
-    }
+    toast.error(`${title}${message ? ': ' + message : ''}`, {
+      autoClose: 5000,
+      position: 'top-right'
+    })
   },
   warning: (title, message = '') => {
-    return {
-      title,
-      message,
-      type: 'warning',
-      duration: 4000
-    }
+    toast.warning(`${title}${message ? ': ' + message : ''}`, {
+      autoClose: 4000,
+      position: 'top-right'
+    })
   },
   info: (title, message = '') => {
-    return {
-      title,
-      message,
-      type: 'info',
-      duration: 3000
-    }
+    toast.info(`${title}${message ? ': ' + message : ''}`, {
+      autoClose: 3000,
+      position: 'top-right'
+    })
   }
 }
